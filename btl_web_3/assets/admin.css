@@ -1,0 +1,355 @@
+:root {
+    --admin-ink: #172033;
+    --admin-muted: #68758a;
+    --admin-paper: #ffffff;
+    --admin-canvas: #eef4f8;
+    --admin-primary: #146c94;
+    --admin-primary-strong: #0c4f6f;
+    --admin-accent: #f3a712;
+    --admin-radius-xl: 28px;
+    --admin-radius-lg: 20px;
+    --admin-radius-md: 14px;
+    --admin-shadow-sm: 0 12px 30px rgba(20, 38, 58, 0.08);
+    --admin-shadow-md: 0 22px 60px rgba(20, 38, 58, 0.14);
+}
+
+html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+body.admin-shell {
+    min-height: 100vh;
+    color: var(--admin-ink);
+    background:
+        radial-gradient(circle at 12% 8%, rgba(20, 108, 148, 0.18), transparent 26rem),
+        radial-gradient(circle at 88% 4%, rgba(243, 167, 18, 0.15), transparent 24rem),
+        linear-gradient(180deg, #f8fbfd 0%, var(--admin-canvas) 48%, #f6f8fb 100%);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.admin-topbar {
+    margin: 1rem auto 1.5rem;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.86);
+    border-radius: var(--admin-radius-xl);
+    box-shadow: var(--admin-shadow-sm);
+    backdrop-filter: blur(18px);
+}
+
+.admin-topbar .navbar-brand {
+    min-height: 44px;
+    color: var(--admin-ink);
+    letter-spacing: -0.03em;
+}
+
+.admin-brand-mark {
+    display: inline-grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    color: #fff;
+    background: linear-gradient(135deg, var(--admin-primary), var(--admin-primary-strong));
+    border-radius: 16px;
+    box-shadow: 0 12px 24px rgba(20, 108, 148, 0.25);
+}
+
+.admin-nav .nav-link {
+    position: relative;
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.625rem 0.95rem;
+    color: var(--admin-muted);
+    border-radius: 999px;
+    font-weight: 700;
+    transition-property: color, background-color, box-shadow, transform;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.admin-nav .nav-link:hover,
+.admin-nav .nav-link:focus-visible {
+    color: var(--admin-primary-strong);
+    background: rgba(20, 108, 148, 0.09);
+    transform: translateY(-1px);
+}
+
+.admin-nav .nav-link.active,
+.admin-nav .nav-link[aria-current="page"] {
+    color: #fff;
+    background: linear-gradient(135deg, var(--admin-primary), var(--admin-primary-strong));
+    box-shadow: 0 12px 26px rgba(20, 108, 148, 0.24);
+}
+
+.admin-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 42px;
+    max-width: 18rem;
+    padding: 0.55rem 0.8rem;
+    color: var(--admin-ink);
+    background: #f4f8fb;
+    border-radius: 999px;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px rgba(20, 38, 58, 0.05);
+}
+
+.admin-user-pill span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-shell .btn {
+    min-height: 40px;
+    border-radius: 999px;
+    font-weight: 700;
+    transition-property: transform, box-shadow, background-color, color, border-color;
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.admin-shell .btn:active {
+    transform: scale(0.96);
+}
+
+.admin-shell .card,
+.admin-panel,
+.metric-card {
+    border: 0;
+    border-radius: var(--admin-radius-lg);
+    box-shadow: var(--admin-shadow-sm);
+}
+
+.admin-shell .card-header {
+    border-radius: var(--admin-radius-lg) var(--admin-radius-lg) 0 0;
+}
+
+.admin-shell main.container {
+    width: min(1180px, calc(100% - 2rem));
+}
+
+.dashboard-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    color: #fff;
+    background:
+        radial-gradient(circle at 88% 18%, rgba(243, 167, 18, 0.35), transparent 18rem),
+        linear-gradient(135deg, #0b3d57 0%, #146c94 58%, #0f5d7e 100%);
+    border-radius: var(--admin-radius-xl);
+    box-shadow: var(--admin-shadow-md);
+}
+
+.dashboard-hero::after {
+    content: "";
+    position: absolute;
+    inset: auto -8rem -10rem auto;
+    width: 24rem;
+    height: 24rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.11);
+}
+
+.dashboard-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.7rem;
+    color: #123247;
+    background: rgba(255, 255, 255, 0.82);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.dashboard-title {
+    max-width: 13ch;
+    text-wrap: balance;
+    letter-spacing: -0.055em;
+}
+
+.dashboard-copy,
+.admin-shell p {
+    text-wrap: pretty;
+}
+
+.metric-card {
+    height: 100%;
+    padding: 1.1rem;
+    background: rgba(255, 255, 255, 0.93);
+}
+
+.metric-icon {
+    display: inline-grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    color: var(--admin-primary);
+    background: rgba(20, 108, 148, 0.1);
+    border-radius: 18px;
+}
+
+.metric-value,
+.chart-stat,
+.tabular-number {
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-label {
+    color: var(--admin-muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.chart-shell {
+    min-height: 280px;
+    padding: 1rem;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbfd 100%);
+    border-radius: var(--admin-radius-md);
+}
+
+.chart-shell canvas {
+    width: 100%;
+    max-height: 260px;
+}
+
+.empty-state {
+    padding: 2rem;
+    color: var(--admin-muted);
+    text-align: center;
+    background: #f7fafc;
+    border-radius: var(--admin-radius-md);
+}
+
+.empty-state i {
+    color: rgba(20, 108, 148, 0.32);
+}
+
+.admin-shell .table th {
+    color: var(--admin-muted);
+    font-size: 0.76rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.admin-shell .table td,
+.admin-shell .table th {
+    padding: 1rem;
+}
+
+.session-card {
+    border-left: 0.35rem solid var(--admin-accent);
+}
+
+.customer-search-form {
+    min-width: min(100%, 27rem);
+}
+
+.customer-list-actions {
+    align-items: stretch;
+}
+
+.customer-create-button {
+    align-items: center;
+    display: inline-flex;
+    flex: 0 0 auto;
+    justify-content: center;
+    min-height: 3rem;
+    white-space: nowrap;
+}
+
+@media (min-width: 576px) {
+    .customer-list-actions {
+        align-items: flex-start;
+    }
+}
+
+.customer-search-input-group .form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(20, 108, 148, 0.14);
+}
+
+.customer-search-status {
+    color: var(--admin-muted);
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+.customer-search-form[data-customer-search-state="loading"] .customer-search-status {
+    color: var(--admin-primary);
+}
+
+.customer-search-form[data-customer-search-state="empty"] .customer-search-status {
+    color: var(--admin-muted);
+}
+
+.customer-search-form[data-customer-search-state="error"] .customer-search-status,
+.customer-search-form[data-customer-search-state="auth-expired"] .customer-search-status {
+    color: #a33a2a;
+}
+
+.customer-search-message {
+    background: linear-gradient(180deg, rgba(248, 251, 253, 0.82), rgba(255, 255, 255, 0.95));
+}
+
+.customer-search-row-loading .customer-search-message {
+    color: var(--admin-primary) !important;
+}
+
+.customer-search-row-error .customer-search-message,
+.customer-search-row-auth-expired .customer-search-message {
+    color: #a33a2a !important;
+}
+
+@media (max-width: 991.98px) {
+    .admin-topbar {
+        border-radius: 0 0 var(--admin-radius-xl) var(--admin-radius-xl);
+        margin-top: 0;
+    }
+
+    .admin-nav .nav-link {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+
+.customer-delete-status {
+    color: var(--admin-muted);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.customer-delete-status[data-customer-delete-state="loading"] {
+    color: var(--admin-primary);
+}
+
+.customer-delete-status[data-customer-delete-state="success"] {
+    color: #24764a;
+}
+
+.customer-delete-status[data-customer-delete-state="error"],
+.customer-delete-status[data-customer-delete-state="auth-expired"] {
+    color: #a33a2a;
+}
+
+.customer-row-deleting {
+    opacity: 0.58;
+    pointer-events: none;
+}
+
+.customer-delete-control-deleting {
+    cursor: wait;
+}
